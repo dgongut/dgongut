@@ -77,7 +77,7 @@ line("Telecom Engineer · Software Developer · Málaga", C["fg"], 0.7)
 y += 4
 prompt("ls /Projects", pause=0.3)
 line("docker-controller-bot  dropbot  torrent-controller-bot", C["link"], 0.08)
-line("wakebot  intrubot  malaga-cam-bot  filmaffinity-api", C["link"], 0.7)
+line("wakebot  intrubot  malaga-cam-bot", C["link"], 0.7)
 y += 4
 prompt("open https://www.dgongut.com", cursor_after=True)
 cta = "[ pulsa la pantalla para entrar ▸ ]"
