@@ -70,7 +70,7 @@ line("Conectando a www.dgongut.com ... OK", C["muted"], 0.5)
 y += 6
 by = y
 for r in banner:
-    out.append(show(text(r, X0, y, "url(#g)", ' filter="url(#glow)"'), t))
+    out.append(show(text(r, X0, y, "url(#g)", ' filter="url(#glow)" opacity=".55"') + text(r, X0, y, "url(#g)"), t))
     y += 17; t += 0.07
 y += 12; t += 0.4
 line("Telecom Engineer · Software Developer · Málaga", C["fg"], 0.7)
@@ -95,15 +95,14 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
   <linearGradient id="bez" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#1d1d21"/></linearGradient>
   <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".35"/></pattern>
-  <filter id="glow" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="soft"><feGaussianBlur stdDeviation=".35"/></filter>
+  <filter id="glow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
   <clipPath id="screen"><rect x="{SX}" y="{SY}" width="{SW}" height="{SH}" rx="26"/></clipPath>
   {"".join(clips)}
 </defs>
 <style>
   text {{ font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: {FS}px; white-space: pre; }}
-  .on {{ transform-origin: {SX+SW/2}px {SY+SH/2}px; animation: on 1s cubic-bezier(.2,.8,.2,1) both; }}
-  @keyframes on {{ 0% {{ transform: scale(1,.004); filter: brightness(6); opacity: 0 }} 12% {{ opacity: 1 }} 45% {{ transform: scale(1,.004); filter: brightness(4) }} 100% {{ transform: scale(1,1); filter: brightness(1) }} }}
+  .on {{ transform-box: view-box; transform-origin: {SX+SW/2}px {SY+SH/2}px; animation: on 1s cubic-bezier(.2,.8,.2,1) both; }}
+  @keyframes on {{ 0% {{ transform: scale(1,.004); opacity: 0 }} 12% {{ opacity: 1 }} 45% {{ transform: scale(1,.004) }} 100% {{ transform: scale(1,1) }} }}
   .flick {{ animation: flick 6s steps(1) infinite {END+2:.1f}s; }}
   @keyframes flick {{ 0%,100% {{ opacity: 1 }} 50% {{ opacity: .93 }} 51% {{ opacity: 1 }} 80% {{ opacity: .96 }} 81% {{ opacity: 1 }} }}
   .roll {{ animation: roll 7s linear infinite; }}
@@ -120,7 +119,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
   <rect x="{SX}" y="{SY}" width="{SW}" height="{SH}" fill="#050605"/>
   <g class="on"><g class="flick">
     <rect x="{SX}" y="{SY}" width="{SW}" height="{SH}" fill="url(#scr)"/>
-    <g filter="url(#soft)">{"".join(out)}</g>
+    <g>{"".join(out)}</g>
     <rect class="roll" x="{SX}" y="{SY}" width="{SW}" height="60" fill="#fff" opacity=".025"/>
   </g></g>
   <rect x="{SX}" y="{SY}" width="{SW}" height="{SH}" fill="url(#scan)"/>
